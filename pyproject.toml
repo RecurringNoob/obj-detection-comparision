@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detbench"
+version = "0.1.0"
+description = "Accuracy and latency benchmark of object detectors on traffic classes"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+  "torch>=2.0",
+  "torchvision>=0.15",
+  "ultralytics>=8.3",
+  "opencv-python>=4.7",
+  "matplotlib>=3.7",
+  "numpy>=1.24",
+  "pycocotools>=2.0.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+detbench = "detbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
